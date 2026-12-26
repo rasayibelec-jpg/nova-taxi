@@ -167,19 +167,21 @@ export async function POST(req) {
         : null;
 
     // P3 hardening: recompute price server-side rather than trusting the
-    // client. If Google is unavailable, leave price as null (admin decides).
+    // client. If the distance lookup is unavailable, leave price as null (admin decides).
     let priceCHF = null;
     let distanceKm = null;
     let distanceText = null;
     let durationText = null;
+    let priceApproximate = false;
     try {
       const info = await fetchDistance(safePickup, safeDest);
       priceCHF = calculatePrice(info.distanceMeters);
       distanceKm = +(info.distanceMeters / 1000).toFixed(2);
       distanceText = info.distanceText;
       durationText = info.durationText;
+      priceApproximate = info.approximate;
     } catch (err) {
-      // Google API failure is non-fatal: we still accept the booking and
+      // Distance lookup failure is non-fatal: we still accept the booking and
       // the admin can confirm the price by phone.
       console.warn("[bookings/create] price recompute failed:", err?.message);
     }
@@ -202,6 +204,7 @@ export async function POST(req) {
       priceCHF,
       distanceKm,
       distanceText,
+      priceApproximate,
       durationText,
       geo: safeGeo,
       lang: safeLang,

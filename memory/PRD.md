@@ -207,6 +207,15 @@ User must deploy to Vercel via "Save to GitHub" to see live changes.
 - All "24/7 / 24h / rund um die Uhr / Tag und Nacht / 24 Stunden / around the clock" claims removed from pages, meta, keywords, JSON-LD (openingHoursSpecification deleted in app/layout.js, app/ort/[slug], app/en/ort/[slug]), locales and config/locations.js
 - DO NOT reintroduce 24/7 availability claims
 
+## Free Maps Stack (2026-12) – Google Maps APIs REMOVED
+- Address autocomplete: Photon (photon.komoot.io, OSM) called directly from the browser, worldwide, biased to Central Switzerland (components/booking/AddressAutocomplete.jsx)
+- Server geocoding (lib/pricing.js): Photon -> fallback Nominatim (viewbox CH, bounded=0, throttled 1 req/s, in-memory cache)
+- Routing: OSRM public server (router.project-osrm.org); on failure -> straight-line x 1.3, `approximate: true`, UI shows "ca. CHF"
+- Price formula unchanged: CHF 6.60 + 4.20/km, rounded to 0.05
+- Emergent preview pod cannot reach photon.komoot.io (connection refused, datacenter block) -> server uses Nominatim fallback there
+- bookings doc has new field `priceApproximate`; diag endpoint returns `distanceTest` instead of `googleTest`
+- GOOGLE_MAPS_API_KEY / NEXT_PUBLIC_GOOGLE_MAPS_API_KEY no longer used
+
 ## Notes for Next Developer
 1. User prefers Turkish for communication
 2. Site is deployed via GitHub -> Vercel pipeline

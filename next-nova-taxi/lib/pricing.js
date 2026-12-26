@@ -1,58 +1,110 @@
 export const BASE_FEE_CHF = 6.60;
 export const PER_KM_CHF = 4.20;
 
+const USER_AGENT = "NovaTaxi/1.0 (https://www.nova-taxi.com; info@nova-taxi.com)";
+const ROAD_FACTOR = 1.3;
+const geoCache = new Map();
+
 export function calculatePrice(distanceMeters) {
   const km = distanceMeters / 1000;
   const price = BASE_FEE_CHF + km * PER_KM_CHF;
   return Math.round(price * 20) / 20;
 }
 
+async function getJson(url, timeoutMs) {
+  const res = await fetch(url, {
+    headers: { "User-Agent": USER_AGENT, "Accept-Language": "de" },
+    cache: "no-store",
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status} from ${new URL(url).host}`);
+  return res.json();
+}
+
+async function geocodePhoton(q) {
+  const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=1&lang=de&lat=47.05&lon=8.5`;
+  const data = await getJson(url, 6000);
+  const c = data?.features?.[0]?.geometry?.coordinates;
+  return c ? { lat: c[1], lng: c[0] } : null;
+}
+
+let nominatimQueue = Promise.resolve();
+
+// Nominatim usage policy: max 1 request per second.
+function geocodeNominatim(q) {
+  const run = nominatimQueue.then(() => nominatimFetch(q));
+  nominatimQueue = run.catch(() => {}).then(() => new Promise((r) => setTimeout(r, 1100)));
+  return run;
+}
+
+async function nominatimFetch(q) {
+  const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&viewbox=5.9,47.9,10.6,45.8&bounded=0&q=${encodeURIComponent(q)}`;
+  const data = await getJson(url, 6000);
+  const r = data?.[0];
+  return r ? { lat: +r.lat, lng: +r.lon } : null;
+}
+
+export async function geocode(address) {
+  const key = address.trim().toLowerCase();
+  if (geoCache.has(key)) return geoCache.get(key);
+  let point = null;
+  try {
+    point = await geocodePhoton(address);
+  } catch (e) {
+    console.warn("[geocode] photon failed:", e?.message);
+  }
+  if (!point) point = await geocodeNominatim(address);
+  if (point) {
+    if (geoCache.size > 2000) geoCache.clear();
+    geoCache.set(key, point);
+  }
+  return point;
+}
+
+function haversineMeters(a, b) {
+  const R = 6371000;
+  const rad = (d) => (d * Math.PI) / 180;
+  const dLat = rad(b.lat - a.lat);
+  const dLng = rad(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+const kmText = (m) => `${(m / 1000).toFixed(1)} km`;
+const minText = (s) => {
+  const min = Math.round(s / 60);
+  return min >= 60 ? `${Math.floor(min / 60)} Std. ${min % 60} Min.` : `${min} Min.`;
+};
+
 export async function fetchDistance(origin, destination) {
-  const key = process.env.GOOGLE_MAPS_API_KEY;
-  if (!key) {
-    const err = new Error("GOOGLE_MAPS_API_KEY missing");
-    err.code = "KEY_MISSING";
+  const [a, b] = await Promise.all([geocode(origin), geocode(destination)]);
+  if (!a || !b) {
+    const err = new Error("Address not found");
+    err.code = "NOT_FOUND";
     throw err;
   }
 
-  const url = new URL("https://maps.googleapis.com/maps/api/distancematrix/json");
-  url.searchParams.set("origins", origin);
-  url.searchParams.set("destinations", destination);
-  url.searchParams.set("mode", "driving");
-  url.searchParams.set("region", "ch");
-  url.searchParams.set("language", "de");
-  url.searchParams.set("key", key);
-
-  const res = await fetch(url.toString(), { cache: "no-store" });
-  if (!res.ok) {
-    const err = new Error(`Distance Matrix HTTP ${res.status}`);
-    err.code = "HTTP_ERROR";
-    err.httpStatus = res.status;
-    throw err;
+  try {
+    const url = `https://router.project-osrm.org/route/v1/driving/${a.lng},${a.lat};${b.lng},${b.lat}?overview=false`;
+    const data = await getJson(url, 8000);
+    const route = data?.code === "Ok" ? data.routes?.[0] : null;
+    if (!route) throw new Error(`OSRM ${data?.code || "no route"}`);
+    return {
+      distanceMeters: route.distance,
+      distanceText: kmText(route.distance),
+      durationSeconds: route.duration,
+      durationText: minText(route.duration),
+      approximate: false,
+    };
+  } catch (e) {
+    console.warn("[distance] OSRM failed, using straight-line estimate:", e?.message);
+    const meters = haversineMeters(a, b) * ROAD_FACTOR;
+    return {
+      distanceMeters: meters,
+      distanceText: `ca. ${kmText(meters)}`,
+      durationSeconds: null,
+      durationText: null,
+      approximate: true,
+    };
   }
-  const data = await res.json();
-
-  // Top-level API errors (REQUEST_DENIED, INVALID_REQUEST, OVER_QUERY_LIMIT ...)
-  if (data.status && data.status !== "OK") {
-    const err = new Error(
-      `Google Maps: ${data.status}${data.error_message ? " - " + data.error_message : ""}`
-    );
-    err.code = data.status;
-    err.googleMessage = data.error_message || null;
-    throw err;
-  }
-
-  const element = data?.rows?.[0]?.elements?.[0];
-  if (!element || element.status !== "OK") {
-    const err = new Error(`Distance not available (${element?.status || "NO_ELEMENT"})`);
-    err.code = element?.status || "NO_ELEMENT";
-    throw err;
-  }
-
-  return {
-    distanceMeters: element.distance.value,
-    distanceText: element.distance.text,
-    durationSeconds: element.duration.value,
-    durationText: element.duration.text,
-  };
 }

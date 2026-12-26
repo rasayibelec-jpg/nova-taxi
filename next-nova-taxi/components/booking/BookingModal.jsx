@@ -331,9 +331,13 @@ export default function BookingModal({ open, onClose, prefillPickup, prefillDest
                 <div className="text-sm">
                   <div className="flex justify-between font-semibold text-lg">
                     <span>Fahrpreis</span>
-                    <span data-testid="booking-price-display">CHF {priceInfo.priceCHF.toFixed(2)}</span>
+                    <span data-testid="booking-price-display">{priceInfo.approximate ? "ca. " : ""}CHF {priceInfo.priceCHF.toFixed(2)}</span>
                   </div>
-                  <div className="text-gray-700 text-xs mt-1">≈ {priceInfo.distanceText} · {priceInfo.durationText}</div>
+                  <div className="text-gray-700 text-xs mt-1" data-testid="booking-price-distance">
+                    {priceInfo.approximate
+                      ? `${priceInfo.distanceText} (geschätzt) · Preis wird bestätigt`
+                      : `≈ ${priceInfo.distanceText} · ${priceInfo.durationText}`}
+                  </div>
                 </div>
               )}
               {!priceLoading && !priceError && !priceInfo && (
