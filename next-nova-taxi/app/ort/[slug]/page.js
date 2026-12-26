@@ -77,7 +77,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title: `Taxi ${locationName} | Flughafentransfer & Taxiservice - Nova Taxi`,
-    description: `Taxi ${locationName} im Kanton ${kanton.name} – Nova Taxi bietet Flughafentransfer Zürich, Bahnhof-Transfers und lokale Fahrten. ☎ 076 611 31 31`,
+    description: `Taxi ${locationName} im Kanton ${kanton.name} – Nova Taxi bietet Flughafentransfer Zürich, Bahnhof-Transfers und lokale Fahrten. ☎ +41 76 611 31 31`,
     keywords: [
       `Taxi ${locationName}`,
       `Taxi buchen ${locationName}`,
@@ -151,7 +151,7 @@ export default async function LocationPage({ params }) {
               href="tel:+41766113131"
               className="inline-flex items-center justify-center rounded-full bg-nova-gold px-7 py-4 text-sm font-semibold text-black hover:bg-nova-gold-soft transition-colors min-h-[48px]"
             >
-              ☎ Taxi buchen: 076 611 31 31
+              ☎ Taxi buchen: +41 76 611 31 31
             </a>
             <a
               href="https://wa.me/41766113131"
@@ -260,7 +260,7 @@ export default async function LocationPage({ params }) {
             <div className="rounded-xl bg-white/5 border border-white/10 p-5">
               <h3 className="font-semibold text-white mb-2">👶 Extras</h3>
               <p className="text-sm text-gray-300">
-                Kindersitze auf Anfrage. Grossraumtaxi für Gruppen bis 7 Personen verfügbar.
+                Kindersitze auf Anfrage. Grossraumtaxi für Gruppen bis 6 Personen inkl. Gepäck verfügbar.
               </p>
             </div>
           </div>
@@ -282,7 +282,7 @@ export default async function LocationPage({ params }) {
                   href="tel:+41766113131"
                   className="inline-flex items-center justify-center rounded-full bg-nova-gold px-6 py-3 text-sm font-semibold text-black hover:bg-nova-gold-soft transition-colors"
                 >
-                  ☎ 076 611 31 31
+                  ☎ +41 76 611 31 31
                 </a>
                 <a
                   href="mailto:info@nova-taxi.com"

@@ -16,6 +16,14 @@ export default function AddressAutocomplete({ value, onChange, placeholder, test
   const [suggestions, setSuggestions] = useState([]);
   const [open, setOpen] = useState(false);
   const typed = useRef(false);
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    const el = inputRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${el.scrollHeight}px`;
+  }, [value]);
 
   useEffect(() => {
     const q = (value || "").trim();
@@ -48,19 +56,26 @@ export default function AddressAutocomplete({ value, onChange, placeholder, test
 
   return (
     <div className="relative">
-      <input
-        type="text"
+      <textarea
+        ref={inputRef}
+        rows={1}
         value={value}
         onChange={(e) => {
           typed.current = true;
-          onChange(e.target.value);
+          onChange(e.target.value.replace(/\n/g, " "));
           setOpen(true);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            setOpen(false);
+          }
         }}
         onFocus={() => setOpen(true)}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
         placeholder={placeholder}
         data-testid={testId}
-        className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-base text-black placeholder:text-gray-500 focus:border-nova-gold focus:outline-none focus:ring-2 focus:ring-nova-gold/30"
+        className="block w-full resize-none overflow-hidden whitespace-pre-wrap break-words rounded-lg border border-gray-300 bg-white px-4 py-3 text-base leading-snug text-black placeholder:text-gray-500 focus:border-nova-gold focus:outline-none focus:ring-2 focus:ring-nova-gold/30"
         style={{ color: "#000000", backgroundColor: "#FFFFFF" }}
         autoComplete="off"
       />

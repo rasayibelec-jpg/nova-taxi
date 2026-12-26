@@ -26,9 +26,9 @@ export default function Footer() {
             <a
               href="tel:+41766113131"
               className="block hover:text-white transition-colors py-1"
-              aria-label="Anrufen: 076 611 31 31"
+              aria-label="Anrufen: +41 76 611 31 31"
             >
-              Telefon: 076 611 31 31
+              Telefon: +41 76 611 31 31
             </a>
             <a
               href="mailto:info@nova-taxi.com"

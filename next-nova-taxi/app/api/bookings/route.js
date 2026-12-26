@@ -159,7 +159,7 @@ export async function POST(req) {
     const safePhone = truncate(customerPhone, 30);
     const safePayment = ["cash", "card", "twint"].includes(paymentMethod) ? paymentMethod : "cash";
     const safeWhenType = whenType === "scheduled" ? "scheduled" : "now";
-    const safePersons = Math.min(Math.max(Number(persons) || 1, 1), 8);
+    const safePersons = Math.min(Math.max(Number(persons) || 1, 1), 6);
     const safeLang = ["de", "en"].includes(lang) ? lang : "de";
     const safeGeo =
       geo && typeof geo.lat === "number" && typeof geo.lng === "number"

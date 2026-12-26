@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Kontakt | Taxi bestellen Schwyz, Luzern & Zug - Nova Taxi",
   description:
-    "Taxi bestellen in der Zentralschweiz! Nova Taxi – Ihr Partner für Fahrten, Flughafentransfers und Anfragen in Schwyz, Luzern & Zug. ☎ 076 611 31 31",
+    "Taxi bestellen in der Zentralschweiz! Nova Taxi – Ihr Partner für Fahrten, Flughafentransfers und Anfragen in Schwyz, Luzern & Zug. ☎ +41 76 611 31 31",
   keywords: [
     "Taxi bestellen",
     "Taxi Telefonnummer",
@@ -30,6 +30,8 @@ export default function KontaktPage() {
           </p>
         </div>
 
+        <OpeningHours lang="de" embedded />
+
         <div className="grid gap-6 md:grid-cols-2 text-sm md:text-base text-gray-300 leading-relaxed">
           <div className="space-y-4">
             <h2 className="text-xl font-semibold text-white">
@@ -40,7 +42,7 @@ export default function KontaktPage() {
                 href="tel:+41766113131"
                 className="flex items-center gap-3 text-nova-gold hover:text-nova-gold-soft transition-colors text-lg font-semibold"
               >
-                ☎ 076 611 31 31
+                ☎ +41 76 611 31 31
               </a>
               <a
                 href="mailto:info@nova-taxi.com"

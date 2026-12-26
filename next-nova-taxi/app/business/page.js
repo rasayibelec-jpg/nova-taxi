@@ -1,7 +1,7 @@
 export const metadata = {
   title: "VIP & Business Transfer | Businessfahrten Zentralschweiz - Nova Taxi",
   description:
-    "VIP & Business Transfer mit Nova Taxi – diskret, pünktlich und professionell. Fahrten zu Meetings, Hotels und Events in Schwyz, Luzern & Zug. ☎ 076 611 31 31",
+    "VIP & Business Transfer mit Nova Taxi – diskret, pünktlich und professionell. Fahrten zu Meetings, Hotels und Events in Schwyz, Luzern & Zug. ☎ +41 76 611 31 31",
   keywords: [
     "VIP Transfer",
     "Business Transfer",

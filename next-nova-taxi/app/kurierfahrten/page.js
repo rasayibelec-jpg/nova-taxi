@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Kurierdienst & Kurierfahrten | Express Kurier Zentralschweiz - Nova Taxi",
   description:
-    "Kurierdienst & Kurierfahrten mit Nova Taxi – sichere und direkte Zustellung wichtiger Dokumente und Sendungen in Schwyz, Luzern & Zug. ☎ 076 611 31 31",
+    "Kurierdienst & Kurierfahrten mit Nova Taxi – sichere und direkte Zustellung wichtiger Dokumente und Sendungen in Schwyz, Luzern & Zug. ☎ +41 76 611 31 31",
   keywords: [
     "Kurierdienst",
     "Kurierfahrten",
@@ -74,7 +74,7 @@ export default function KurierfahrtenPage() {
                 href="tel:+41766113131"
                 className="block rounded-full bg-nova-gold px-5 py-3 text-center text-sm font-semibold text-black hover:bg-nova-gold-soft transition-colors"
               >
-                ☎ Direkt anrufen: 076 611 31 31
+                ☎ Direkt anrufen: +41 76 611 31 31
               </a>
               <a
                 href="https://wa.me/41766113131"

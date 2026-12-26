@@ -26,7 +26,7 @@ export default function PhoneButton({
       className={`${baseStyles} ${variants[variant]} ${className}`}
       data-testid="phone-button"
     >
-      {children || "076 611 31 31"}
+      {children || "+41 76 611 31 31"}
     </a>
   );
 }

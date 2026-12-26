@@ -20,7 +20,7 @@ export default function ContactStripEN() {
               href="tel:+41766113131"
               className="block rounded-full bg-nova-gold px-5 py-3 text-center font-semibold text-black hover:bg-nova-gold-soft transition-colors"
             >
-              Phone: 076 611 31 31
+              Phone: +41 76 611 31 31
             </a>
             <a
               href="mailto:info@nova-taxi.com"

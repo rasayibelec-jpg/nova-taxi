@@ -57,7 +57,7 @@ export default function AirportTransferPageEN() {
                 href="tel:+41766113131"
                 className="block rounded-full bg-nova-gold px-5 py-3 text-center text-sm font-semibold text-black hover:bg-nova-gold-soft transition-colors"
               >
-                Phone: 076 611 31 31
+                Phone: +41 76 611 31 31
               </a>
               <a
                 href="mailto:info@nova-taxi.com"
@@ -103,7 +103,7 @@ export default function AirportTransferPageEN() {
                 </thead>
                 <tbody className="divide-y divide-white/5">
                   {[
-                    ["Lucerne", "from CHF 245.–", "from CHF 399.–"],
+                    ["Lucerne", "from CHF 250.–", "from CHF 390.–"],
                     ["Zug", "from CHF 165.–", "from CHF 419.–"],
                     ["Schwyz", "from CHF 249.–", "from CHF 505.–"],
                     ["Arth-Goldau", "from CHF 239.–", "from CHF 469.–"],

@@ -3,7 +3,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Taxi Canton Zug | Business Transfer & Airport Taxi - Nova Taxi",
   description:
-    "Nova Taxi in Canton Zug – Premium taxi service in Zug, Baar, Cham, Steinhausen, Rotkreuz & Unterägeri. Zurich airport transfers for business travelers. Call 076 611 31 31",
+    "Nova Taxi in Canton Zug – Premium taxi service in Zug, Baar, Cham, Steinhausen, Rotkreuz & Unterägeri. Zurich airport transfers for business travelers. Call +41 76 611 31 31",
   keywords: [
     "Taxi Canton Zug",
     "Taxi Zug",
@@ -88,7 +88,7 @@ export default function CantonZugPage() {
             href="tel:+41766113131"
             className="inline-flex items-center justify-center rounded-full bg-nova-gold px-7 py-4 text-sm font-semibold text-black hover:bg-nova-gold-soft transition-colors min-h-[48px]"
           >
-            Call now: 076 611 31 31
+            Call now: +41 76 611 31 31
           </a>
           <Link
             href="/en/business"
@@ -257,7 +257,7 @@ export default function CantonZugPage() {
               href="tel:+41766113131"
               className="inline-flex items-center justify-center rounded-full bg-nova-gold px-6 py-3 text-sm font-semibold text-black hover:bg-nova-gold-soft transition-colors"
             >
-              076 611 31 31
+              +41 76 611 31 31
             </a>
             <a
               href="https://wa.me/41766113131"

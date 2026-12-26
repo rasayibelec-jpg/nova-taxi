@@ -28,13 +28,15 @@ export default function ContactPageEN() {
           </p>
         </div>
 
+        <OpeningHours lang="en" embedded />
+
         <div className="grid gap-6 md:grid-cols-2 text-sm md:text-base text-gray-300 leading-relaxed">
           <div className="space-y-3">
             <h2 className="text-xl font-semibold text-white">
               Contact Options
             </h2>
             <p>
-              <strong>Phone:</strong> 076 611 31 31
+              <strong>Phone:</strong> +41 76 611 31 31
             </p>
             <p>
               <strong>Email:</strong> info@nova-taxi.com

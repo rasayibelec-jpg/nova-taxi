@@ -70,9 +70,9 @@ export default function HeaderEN() {
           <LanguageSwitcher currentLocale="en" />
           <a
             href="tel:+41766113131"
-            className="rounded-full bg-nova-gold px-4 py-2 text-xs font-semibold text-black hover:bg-nova-gold-soft transition-colors"
+            className="rounded-full bg-nova-gold px-4 py-2 text-xs font-semibold text-black hover:bg-nova-gold-soft transition-colors whitespace-nowrap"
           >
-            Phone: 076 611 31 31
+            Phone: +41 76 611 31 31
           </a>
         </nav>
 

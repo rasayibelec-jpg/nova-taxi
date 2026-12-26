@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Taxi Zug | Business Transfer & Flughafentransfer - Nova Taxi",
-  description: "Taxi Zug – Ihr Premium-Taxiservice im Wirtschaftszentrum. Flughafentransfer Zürich, Business-Fahrten, Crypto Valley. Jetzt anrufen: 076 611 31 31",
+  description: "Taxi Zug – Ihr Premium-Taxiservice im Wirtschaftszentrum. Flughafentransfer Zürich, Business-Fahrten, Crypto Valley. Jetzt anrufen: +41 76 611 31 31",
   keywords: ["Taxi Zug", "Business Taxi Zug", "Flughafentransfer Zug", "Crypto Valley Taxi", "VIP Taxi Zug"],
 };
 
@@ -32,7 +32,7 @@ export default function TaxiZugPage() {
             className="inline-flex items-center justify-center rounded-full bg-nova-gold px-8 py-5 text-lg font-bold text-black hover:bg-nova-gold-soft transition-colors min-h-[56px]"
             data-testid="call-button"
           >
-            Jetzt anrufen: 076 611 31 31
+            Jetzt anrufen: +41 76 611 31 31
           </a>
           <a
             href="https://wa.me/41766113131?text=Hallo,%20ich%20brauche%20ein%20Taxi%20in%20Zug"
@@ -151,7 +151,7 @@ export default function TaxiZugPage() {
               href="tel:+41766113131"
               className="inline-flex items-center justify-center rounded-full bg-nova-gold px-8 py-4 text-lg font-bold text-black hover:bg-nova-gold-soft transition-colors"
             >
-              076 611 31 31
+              +41 76 611 31 31
             </a>
             <a
               href="mailto:info@nova-taxi.com"

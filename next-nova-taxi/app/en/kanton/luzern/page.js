@@ -3,7 +3,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Taxi Canton Lucerne | Airport Transfer & City Rides - Nova Taxi",
   description:
-    "Nova Taxi in Canton Lucerne – Taxi service in Lucerne, Kriens, Emmen, Ebikon, Horw, Meggen & Sursee. Zurich airport transfers, Lucerne station transfers. Call 076 611 31 31",
+    "Nova Taxi in Canton Lucerne – Taxi service in Lucerne, Kriens, Emmen, Ebikon, Horw, Meggen & Sursee. Zurich airport transfers, Lucerne station transfers. Call +41 76 611 31 31",
   keywords: [
     "Taxi Canton Lucerne",
     "Taxi Lucerne",
@@ -106,7 +106,7 @@ export default function CantonLucernePage() {
             href="tel:+41766113131"
             className="inline-flex items-center justify-center rounded-full bg-nova-gold px-7 py-4 text-sm font-semibold text-black hover:bg-nova-gold-soft transition-colors min-h-[48px]"
           >
-            Call now: 076 611 31 31
+            Call now: +41 76 611 31 31
           </a>
           <Link
             href="/en/flughafentransfer"
@@ -249,7 +249,7 @@ export default function CantonLucernePage() {
           <div className="space-y-2">
             <h3 className="text-lg font-semibold text-white">Vehicles</h3>
             <p className="text-sm text-gray-300">
-              Comfortable sedans and spacious vehicles for groups up to 7 passengers.
+              Comfortable sedans and spacious vehicles for groups up to 6 passengers incl. luggage.
             </p>
           </div>
         </div>
@@ -267,7 +267,7 @@ export default function CantonLucernePage() {
               href="tel:+41766113131"
               className="inline-flex items-center justify-center rounded-full bg-nova-gold px-6 py-3 text-sm font-semibold text-black hover:bg-nova-gold-soft transition-colors"
             >
-              076 611 31 31
+              +41 76 611 31 31
             </a>
             <a
               href="https://wa.me/41766113131"

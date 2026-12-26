@@ -79,10 +79,10 @@ export default function Header() {
           <BookingButton variant="compact" label="💬 Per WhatsApp bestellen" testId="header-booking-button" />
           <a
             href="tel:+41766113131"
-            className="rounded-full border border-nova-gold/60 px-4 py-3 text-sm font-semibold text-nova-gold hover:bg-nova-gold/10 transition-colors min-h-[44px] inline-flex items-center"
-            aria-label="Anrufen: 076 611 31 31"
+            className="rounded-full border border-nova-gold/60 px-4 py-3 text-sm font-semibold text-nova-gold hover:bg-nova-gold/10 transition-colors min-h-[44px] inline-flex items-center whitespace-nowrap"
+            aria-label="Anrufen: +41 76 611 31 31"
           >
-            076 611 31 31
+            +41 76 611 31 31
           </a>
         </nav>
 

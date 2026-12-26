@@ -2,6 +2,7 @@ import HeroEN from "@/components/home/HeroEN";
 import ServicesOverviewEN from "@/components/home/ServicesOverviewEN";
 import ServiceAreasStripEN from "@/components/home/ServiceAreasStripEN";
 import ContactStripEN from "@/components/home/ContactStripEN";
+import OpeningHours from "@/components/common/OpeningHours";
 
 export const metadata = {
   title: "Nova Taxi | Premium Taxi Service in Central Switzerland",
@@ -21,6 +22,7 @@ export default function HomePageEN() {
       <HeroEN />
       <ServicesOverviewEN />
       <ServiceAreasStripEN />
+      <OpeningHours lang="en" />
       <ContactStripEN />
     </div>
   );

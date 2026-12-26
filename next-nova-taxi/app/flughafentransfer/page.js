@@ -3,7 +3,7 @@ import BookingButton from "@/components/booking/BookingButton";
 export const metadata = {
   title: "Flughafentransfer Zürich & Basel | Flughafentaxi Zentralschweiz - Nova Taxi",
   description:
-    "Flughafentransfer Zürich und Basel mit Nova Taxi – pünktlich, komfortabel und planbar. Transfer von Schwyz, Luzern, Zug zum Flughafen. ☎ 076 611 31 31 – Jetzt buchen!",
+    "Flughafentransfer Zürich und Basel mit Nova Taxi – pünktlich, komfortabel und planbar. Transfer von Schwyz, Luzern, Zug zum Flughafen. ☎ +41 76 611 31 31 – Jetzt buchen!",
   keywords: [
     "Flughafentransfer Zürich",
     "Flughafentaxi Zentralschweiz",
@@ -75,7 +75,7 @@ export default function FlughafentransferPage() {
                 href="tel:+41766113131"
                 className="block rounded-full bg-nova-gold px-5 py-3 text-center text-sm font-semibold text-black hover:bg-nova-gold-soft transition-colors"
               >
-                ☎ Telefon: 076 611 31 31
+                ☎ Telefon: +41 76 611 31 31
               </a>
               <a
                 href="https://wa.me/41766113131"
@@ -128,7 +128,7 @@ export default function FlughafentransferPage() {
                 </thead>
                 <tbody className="divide-y divide-white/5">
                   {[
-                    ["Luzern", "ab CHF 245.–", "ab CHF 399.–"],
+                    ["Luzern", "ab CHF 250.–", "ab CHF 390.–"],
                     ["Zug", "ab CHF 165.–", "ab CHF 419.–"],
                     ["Schwyz", "ab CHF 249.–", "ab CHF 505.–"],
                     ["Arth-Goldau", "ab CHF 239.–", "ab CHF 469.–"],

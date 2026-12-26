@@ -3,6 +3,7 @@ import ServicesOverview from "@/components/home/ServicesOverview";
 import ServiceAreasStrip from "@/components/home/ServiceAreasStrip";
 import GoogleReview from "@/components/home/GoogleReview";
 import ContactStrip from "@/components/home/ContactStrip";
+import OpeningHours from "@/components/common/OpeningHours";
 
 export default function HomePage() {
   return (
@@ -11,6 +12,7 @@ export default function HomePage() {
       <ServicesOverview />
       <ServiceAreasStrip />
       <GoogleReview />
+      <OpeningHours />
       <ContactStrip />
     </div>
   );

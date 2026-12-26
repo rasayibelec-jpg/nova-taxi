@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Taxi Luzern | Flughafentransfer & Taxiservice - Nova Taxi",
-  description: "Taxi Luzern – Ihr Premium-Taxiservice in der Tourismusstadt. Flughafentransfer Zürich, Pilatus, Rigi, KKL. Jetzt anrufen: 076 611 31 31",
+  description: "Taxi Luzern – Ihr Premium-Taxiservice in der Tourismusstadt. Flughafentransfer Zürich, Pilatus, Rigi, KKL. Jetzt anrufen: +41 76 611 31 31",
   keywords: ["Taxi Luzern", "Flughafentransfer Luzern", "Taxi Vierwaldstättersee", "Pilatus Transfer", "KKL Taxi"],
 };
 
@@ -32,7 +32,7 @@ export default function TaxiLuzernPage() {
             className="inline-flex items-center justify-center rounded-full bg-nova-gold px-8 py-5 text-lg font-bold text-black hover:bg-nova-gold-soft transition-colors min-h-[56px]"
             data-testid="call-button"
           >
-            Jetzt anrufen: 076 611 31 31
+            Jetzt anrufen: +41 76 611 31 31
           </a>
           <a
             href="https://wa.me/41766113131?text=Hallo,%20ich%20brauche%20ein%20Taxi%20in%20Luzern"
@@ -131,7 +131,7 @@ export default function TaxiLuzernPage() {
               <span className="text-nova-gold text-xl">✓</span>
               <div>
                 <p className="font-semibold text-white">Komfort-Fahrzeuge</p>
-                <p className="text-sm text-gray-400">Platz für Gepäck und Gruppen bis 7 Personen</p>
+                <p className="text-sm text-gray-400">Bis 6 Personen inkl. Gepäck</p>
               </div>
             </div>
           </div>
@@ -151,7 +151,7 @@ export default function TaxiLuzernPage() {
               href="tel:+41766113131"
               className="inline-flex items-center justify-center rounded-full bg-nova-gold px-8 py-4 text-lg font-bold text-black hover:bg-nova-gold-soft transition-colors"
             >
-              076 611 31 31
+              +41 76 611 31 31
             </a>
             <a
               href="mailto:info@nova-taxi.com"

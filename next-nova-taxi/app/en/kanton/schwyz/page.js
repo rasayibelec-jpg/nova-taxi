@@ -3,7 +3,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Taxi Canton Schwyz | Airport Transfer & Taxi Service - Nova Taxi",
   description:
-    "Nova Taxi in Canton Schwyz – Your reliable taxi service in Arth-Goldau, Schwyz, Küssnacht am Rigi, Brunnen, Einsiedeln & Freienbach. Zurich airport transfers, train station transfers. Call 076 611 31 31",
+    "Nova Taxi in Canton Schwyz – Your reliable taxi service in Arth-Goldau, Schwyz, Küssnacht am Rigi, Brunnen, Einsiedeln & Freienbach. Zurich airport transfers, train station transfers. Call +41 76 611 31 31",
   keywords: [
     "Taxi Canton Schwyz",
     "Taxi Schwyz",
@@ -82,7 +82,7 @@ export default function CantonSchwyzPage() {
             href="tel:+41766113131"
             className="inline-flex items-center justify-center rounded-full bg-nova-gold px-7 py-4 text-sm font-semibold text-black hover:bg-nova-gold-soft transition-colors min-h-[48px]"
           >
-            Call now: 076 611 31 31
+            Call now: +41 76 611 31 31
           </a>
           <Link
             href="/en/flughafentransfer"
@@ -211,7 +211,7 @@ export default function CantonSchwyzPage() {
               href="tel:+41766113131"
               className="inline-flex items-center justify-center rounded-full bg-nova-gold px-6 py-3 text-sm font-semibold text-black hover:bg-nova-gold-soft transition-colors"
             >
-              076 611 31 31
+              +41 76 611 31 31
             </a>
             <a
               href="https://wa.me/41766113131"

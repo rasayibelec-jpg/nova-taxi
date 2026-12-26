@@ -3,7 +3,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Taxi Kanton Zug | Business-Transfer & Flughafentaxi - Nova Taxi",
   description:
-    "Nova Taxi im Kanton Zug – Premium Taxiservice in Zug, Baar, Cham, Steinhausen, Rotkreuz & Unterägeri. Flughafentransfer Zürich für Geschäftsreisende. ☎ 076 611 31 31",
+    "Nova Taxi im Kanton Zug – Premium Taxiservice in Zug, Baar, Cham, Steinhausen, Rotkreuz & Unterägeri. Flughafentransfer Zürich für Geschäftsreisende. ☎ +41 76 611 31 31",
   keywords: [
     "Taxi Kanton Zug",
     "Taxi Zug",
@@ -88,7 +88,7 @@ export default function KantonZugPage() {
             href="tel:+41766113131"
             className="inline-flex items-center justify-center rounded-full bg-nova-gold px-7 py-4 text-sm font-semibold text-black hover:bg-nova-gold-soft transition-colors min-h-[48px]"
           >
-            ☎ Jetzt anrufen: 076 611 31 31
+            ☎ Jetzt anrufen: +41 76 611 31 31
           </a>
           <Link
             href="/business"
@@ -257,7 +257,7 @@ export default function KantonZugPage() {
               href="tel:+41766113131"
               className="inline-flex items-center justify-center rounded-full bg-nova-gold px-6 py-3 text-sm font-semibold text-black hover:bg-nova-gold-soft transition-colors"
             >
-              ☎ 076 611 31 31
+              ☎ +41 76 611 31 31
             </a>
             <a
               href="https://wa.me/41766113131"

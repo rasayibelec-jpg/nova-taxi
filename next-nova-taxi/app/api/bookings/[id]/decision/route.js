@@ -39,13 +39,13 @@ function buildCustomerMessage(doc, action) {
       `Ziel: ${doc.destinationAddress}\n` +
       `Personen: ${doc.persons}\n` +
       `Fahrpreis: ${priceText}\n\n` +
-      `Bei Fragen: 076 611 31 31`
+      `Bei Fragen: +41 76 611 31 31`
     );
   }
   return (
     `Nova Taxi – Bestellung #${shortId}\n` +
     `Ihre Bestellung konnte leider nicht angenommen werden. Wir bitten um Verständnis.\n\n` +
-    `Für Alternativen erreichen Sie uns unter 076 611 31 31.`
+    `Für Alternativen erreichen Sie uns unter +41 76 611 31 31.`
   );
 }
 

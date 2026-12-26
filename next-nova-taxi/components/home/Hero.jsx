@@ -79,8 +79,13 @@ export default function Hero() {
             <p className="text-sm md:text-base text-gray-200 max-w-xl leading-relaxed">
               Flughafentransfer Zürich, Businessfahrten, Kurierfahrten oder die Fahrt
               nach Hause – Nova Taxi bringt Sie sicher und pünktlich ans Ziel.
-              Mit persönlichem Service. Taxi bestellen: 076 611 31 31
+              Mit persönlichem Service. Taxi bestellen: +41 76 611 31 31
             </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3" data-testid="hero-facts">
+            <span className="inline-flex items-center rounded-full border border-nova-gold/40 bg-black/40 px-4 py-2 text-xs font-semibold text-nova-gold" data-testid="hero-fact-since">Seit 2010</span>
+            <span className="inline-flex items-center rounded-full border border-nova-gold/40 bg-black/40 px-4 py-2 text-xs font-semibold text-nova-gold" data-testid="hero-fact-passengers">Bis 6 Personen inkl. Gepäck</span>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4">
@@ -94,9 +99,9 @@ export default function Hero() {
             <BookingButton testId="hero-booking-button" />
             <a
               href="tel:+41766113131"
-              className="inline-flex items-center justify-center rounded-full border-2 border-white/40 px-7 py-4 text-sm font-semibold text-white hover:bg-white/10 transition-colors min-h-[48px]"
+              className="inline-flex items-center justify-center rounded-full border-2 border-white/40 px-7 py-4 text-sm font-semibold text-white hover:bg-white/10 transition-colors min-h-[48px] whitespace-nowrap"
             >
-              Telefon: 076 611 31 31
+              Telefon: +41 76 611 31 31
             </a>
           </div>
 

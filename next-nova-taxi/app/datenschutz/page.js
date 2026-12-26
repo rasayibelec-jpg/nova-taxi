@@ -152,7 +152,7 @@ export default function DatenschutzPage() {
               E-Mail: <a href="mailto:info@nova-taxi.com" className="text-nova-gold hover:text-nova-gold-soft">info@nova-taxi.com</a>
             </p>
             <p>
-              Telefon: <a href="tel:+41766113131" className="text-nova-gold hover:text-nova-gold-soft">076 611 31 31</a>
+              Telefon: <a href="tel:+41766113131" className="text-nova-gold hover:text-nova-gold-soft">+41 76 611 31 31</a>
             </p>
           </div>
 

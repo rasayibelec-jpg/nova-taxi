@@ -99,7 +99,7 @@ export default function GaleriePage() {
               href="tel:+41766113131"
               className="rounded-full bg-nova-gold px-5 py-4 text-center text-sm font-semibold text-black hover:bg-nova-gold-soft transition-colors min-h-[48px] inline-flex items-center justify-center"
             >
-              ☎ Jetzt anrufen: 076 611 31 31
+              ☎ Jetzt anrufen: +41 76 611 31 31
             </a>
             <a
               href="https://wa.me/41766113131"

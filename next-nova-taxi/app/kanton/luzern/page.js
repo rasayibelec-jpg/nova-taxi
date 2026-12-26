@@ -3,7 +3,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Taxi Kanton Luzern | Flughafentransfer & Stadtfahrten - Nova Taxi",
   description:
-    "Nova Taxi im Kanton Luzern – Taxiservice in Luzern, Kriens, Emmen, Ebikon, Horw, Meggen & Sursee. Flughafentransfer Zürich, Bahnhof Luzern Transfers. ☎ 076 611 31 31",
+    "Nova Taxi im Kanton Luzern – Taxiservice in Luzern, Kriens, Emmen, Ebikon, Horw, Meggen & Sursee. Flughafentransfer Zürich, Bahnhof Luzern Transfers. ☎ +41 76 611 31 31",
   keywords: [
     "Taxi Kanton Luzern",
     "Taxi Luzern",
@@ -106,7 +106,7 @@ export default function KantonLuzernPage() {
             href="tel:+41766113131"
             className="inline-flex items-center justify-center rounded-full bg-nova-gold px-7 py-4 text-sm font-semibold text-black hover:bg-nova-gold-soft transition-colors min-h-[48px]"
           >
-            ☎ Jetzt anrufen: 076 611 31 31
+            ☎ Jetzt anrufen: +41 76 611 31 31
           </a>
           <Link
             href="/flughafentransfer"
@@ -249,7 +249,7 @@ export default function KantonLuzernPage() {
           <div className="space-y-2">
             <h3 className="text-lg font-semibold text-white">🚐 Fahrzeuge</h3>
             <p className="text-sm text-gray-300">
-              Komfortable Limousinen und Grossraumfahrzeuge für Gruppen bis 7 Personen.
+              Komfortable Limousinen und Grossraumfahrzeuge für Gruppen bis 6 Personen inkl. Gepäck.
             </p>
           </div>
         </div>
@@ -267,7 +267,7 @@ export default function KantonLuzernPage() {
               href="tel:+41766113131"
               className="inline-flex items-center justify-center rounded-full bg-nova-gold px-6 py-3 text-sm font-semibold text-black hover:bg-nova-gold-soft transition-colors"
             >
-              ☎ 076 611 31 31
+              ☎ +41 76 611 31 31
             </a>
             <a
               href="https://wa.me/41766113131"

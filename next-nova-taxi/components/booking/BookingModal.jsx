@@ -268,7 +268,7 @@ export default function BookingModal({ open, onClose, prefillPickup, prefillDest
               <label className="block space-y-1">
                 <span className="text-sm font-medium text-black">Personen</span>
                 <select value={persons} onChange={(e) => setPersons(Number(e.target.value))} className={inputBase} style={inputStyle} data-testid="booking-persons-select">
-                  {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (<option key={n} value={n}>{n}</option>))}
+                  {[1, 2, 3, 4, 5, 6].map((n) => (<option key={n} value={n}>{n}</option>))}
                 </select>
               </label>
             </div>
@@ -287,7 +287,7 @@ export default function BookingModal({ open, onClose, prefillPickup, prefillDest
               </label>
               <label className="block space-y-1">
                 <span className="text-sm font-medium text-black">Telefon</span>
-                <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className={inputBase} style={inputStyle} placeholder="076 611 31 31" data-testid="booking-phone-input" required />
+                <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className={inputBase} style={inputStyle} placeholder="+41 76 611 31 31" data-testid="booking-phone-input" required />
               </label>
             </div>
 

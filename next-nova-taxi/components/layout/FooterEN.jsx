@@ -27,7 +27,7 @@ export default function FooterEN() {
               href="tel:+41766113131"
               className="block hover:text-white transition-colors"
             >
-              Phone: 076 611 31 31
+              Phone: +41 76 611 31 31
             </a>
             <a
               href="mailto:info@nova-taxi.com"

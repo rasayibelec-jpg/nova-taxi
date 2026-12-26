@@ -3,7 +3,7 @@ import PriceCalculator from "@/components/common/PriceCalculator";
 export const metadata = {
   title: "Taxi Preise | Was kostet ein Taxi in der Zentralschweiz?",
   description:
-    "Was kostet ein Taxi von Luzern nach Zug? Faire Taxi-Preise bei Nova Taxi – transparente Richtwerte für Fahrten in Schwyz, Luzern, Zug und zum Flughafen Zürich. ☎ 076 611 31 31",
+    "Was kostet ein Taxi von Luzern nach Zug? Faire Taxi-Preise bei Nova Taxi – transparente Richtwerte für Fahrten in Schwyz, Luzern, Zug und zum Flughafen Zürich. ☎ +41 76 611 31 31",
   keywords: [
     "Taxi Preise",
     "Was kostet ein Taxi",
@@ -83,23 +83,15 @@ export default function PreisePage() {
             Häufige Fragen zu Taxi-Preisen
           </h2>
           <div className="grid gap-4 md:grid-cols-2">
-            <div className="space-y-2 rounded-xl bg-white/5 p-4">
+            <div className="space-y-2 rounded-xl bg-white/5 p-4 md:col-span-2" data-testid="preise-example-prices">
               <h3 className="font-medium text-white">
-                Was kostet ein Taxi von Luzern nach Zug?
+                Beispielpreise Flughafentransfer
               </h3>
-              <p className="text-sm text-gray-400">
-                Die Fahrt von Luzern nach Zug kostet ca. CHF 60-80 je nach Verkehr 
-                und Tageszeit. Kontaktieren Sie uns für ein genaues Angebot.
-              </p>
-            </div>
-            <div className="space-y-2 rounded-xl bg-white/5 p-4">
-              <h3 className="font-medium text-white">
-                Was kostet ein Taxi von Schwyz zum Flughafen Zürich?
-              </h3>
-              <p className="text-sm text-gray-400">
-                Der Flughafentransfer von Schwyz nach Zürich kostet ca. CHF 150-180. 
-                Wir bieten faire Festpreise für Flughafentransfers.
-              </p>
+              <ul className="text-sm text-gray-400 space-y-1">
+                <li>Luzern → Flughafen Zürich: <span className="text-nova-gold font-semibold">ab CHF 250.–</span></li>
+                <li>Luzern → Flughafen Basel: <span className="text-nova-gold font-semibold">ab CHF 390.–</span></li>
+                <li>Zug → Flughafen Basel: <span className="text-nova-gold font-semibold">ab CHF 419.–</span></li>
+              </ul>
             </div>
             <div className="space-y-2 rounded-xl bg-white/5 p-4">
               <h3 className="font-medium text-white">

@@ -44,7 +44,15 @@ async function nominatimFetch(q) {
   return r ? { lat: +r.lat, lng: +r.lon } : null;
 }
 
+// Airport polygons geocode to their centroid, which snaps to a road on the wrong side; use terminal drop-off points instead.
+const KNOWN_PLACES = [
+  { re: /(flughafen|airport|aéroport|aeroporto)\s*(z(ü|ue|u)rich|kloten)|(z(ü|ue|u)rich|kloten)[\s-]*(flughafen|airport)|\bzrh\b/i, point: { lat: 47.4505, lng: 8.5622 } },
+  { re: /euroairport|(flughafen|airport|aéroport)\s*(basel|mulhouse)|(basel|mulhouse)[\s-]*(flughafen|airport)|\bbsl\b/i, point: { lat: 47.599, lng: 7.529 } },
+];
+
 export async function geocode(address) {
+  const known = KNOWN_PLACES.find((k) => k.re.test(address));
+  if (known) return known.point;
   const key = address.trim().toLowerCase();
   if (geoCache.has(key)) return geoCache.get(key);
   let point = null;
@@ -54,6 +62,11 @@ export async function geocode(address) {
     console.warn("[geocode] photon failed:", e?.message);
   }
   if (!point) point = await geocodeNominatim(address);
+  // Long autocomplete labels ("Name, Street, ZIP City, Country") can be too specific for Nominatim.
+  const parts = address.split(",").map((p) => p.trim()).filter(Boolean);
+  for (let i = 1; !point && parts.length - i >= 2 && i <= 3; i++) {
+    point = await geocodeNominatim(parts.slice(i).join(", "));
+  }
   if (point) {
     if (geoCache.size > 2000) geoCache.clear();
     geoCache.set(key, point);

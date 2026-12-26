@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Taxi Arth-Goldau | Flughafentransfer & Taxiservice - Nova Taxi",
-  description: "Taxi Arth-Goldau – Ihr zuverlässiger Taxiservice. Flughafentransfer Zürich, Bahnhof Arth-Goldau, Rigi-Transfers. Jetzt anrufen: 076 611 31 31",
+  description: "Taxi Arth-Goldau – Ihr zuverlässiger Taxiservice. Flughafentransfer Zürich, Bahnhof Arth-Goldau, Rigi-Transfers. Jetzt anrufen: +41 76 611 31 31",
   keywords: ["Taxi Arth-Goldau", "Taxi Goldau", "Flughafentransfer Arth-Goldau", "Bahnhof Arth-Goldau Taxi", "Rigi Transfer"],
 };
 
@@ -32,7 +32,7 @@ export default function TaxiArthGoldauPage() {
             className="inline-flex items-center justify-center rounded-full bg-nova-gold px-8 py-5 text-lg font-bold text-black hover:bg-nova-gold-soft transition-colors min-h-[56px]"
             data-testid="call-button"
           >
-            Jetzt anrufen: 076 611 31 31
+            Jetzt anrufen: +41 76 611 31 31
           </a>
           <a
             href="https://wa.me/41766113131?text=Hallo,%20ich%20brauche%20ein%20Taxi%20in%20Arth-Goldau"
@@ -124,7 +124,7 @@ export default function TaxiArthGoldauPage() {
               href="tel:+41766113131"
               className="inline-flex items-center justify-center rounded-full bg-nova-gold px-8 py-4 text-lg font-bold text-black hover:bg-nova-gold-soft transition-colors"
             >
-              076 611 31 31
+              +41 76 611 31 31
             </a>
             <a
               href="mailto:info@nova-taxi.com"
