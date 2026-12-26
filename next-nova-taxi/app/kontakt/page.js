@@ -1,3 +1,5 @@
+import OpeningHours from "@/components/common/OpeningHours";
+
 export const metadata = {
   title: "Kontakt | Taxi bestellen Schwyz, Luzern & Zug - Nova Taxi",
   description:

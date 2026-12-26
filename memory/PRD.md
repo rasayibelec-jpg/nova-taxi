@@ -216,6 +216,16 @@ User must deploy to Vercel via "Save to GitHub" to see live changes.
 - bookings doc has new field `priceApproximate`; diag endpoint returns `distanceTest` instead of `googleTest`
 - GOOGLE_MAPS_API_KEY / NEXT_PUBLIC_GOOGLE_MAPS_API_KEY no longer used
 
+## Content Corrections (2026-12, iteration 8 – tested 100%)
+- Imprint DE/EN replaced (Einzelunternehmen, no VAT, no Handelsregister/CHE/Name placeholders)
+- components/common/OpeningHours.jsx (Mo–Do 17–23, Fr/Sa 24h, So 08–23) on /, /en, /kontakt, /en/kontakt + JSON-LD openingHoursSpecification in app/layout.js
+- Hero facts "Seit 2010" / "Bis 6 Personen inkl. Gepäck"; persons max 6 (modal + API clamp); all 7-Personen texts -> 6
+- Airport prices: Luzern ZRH 250, BSL 390, Zug BSL 419; /preise example prices card
+- lib/pricing.js KNOWN_PLACES maps ZRH/EuroAirport to terminal coords (fixes 72.8 km -> 67 km); geocode retries shortened labels
+- AddressAutocomplete uses auto-growing textarea
+- Phone displayed as +41 76 611 31 31 everywhere
+- Awaiting user confirmation before publishing (user publishes via GitHub -> Vercel)
+
 ## Notes for Next Developer
 1. User prefers Turkish for communication
 2. Site is deployed via GitHub -> Vercel pipeline
